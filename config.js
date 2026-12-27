@@ -2,7 +2,7 @@
 // Escribí siempre entre las comillas y no borres las comas.
 
 // Invitación de Discord. Si queda vacío, los botones de Discord no aparecen.
-const DISCORD = "";
+const DISCORD = "https://discord.gg/5urVR3WyyZ";
 
 // Enlace para bajar el juego. Si queda vacío, la web dice que se habilita pronto.
 const DESCARGA = "";
