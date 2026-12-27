@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arkhan AO</title>
+<meta name="description" content="Arkhan AO, un servidor de Argentum Online con ocho bosses, clanes por nivel, monturas que se ganan y torneos cada tres horas.">
+<meta property="og:title" content="Arkhan AO">
+<meta property="og:description" content="Ocho bosses, clanes por nivel, monturas que se ganan y torneos cada tres horas.">
+<meta property="og:image" content="https://fernicoiba-droid.github.io/img/plaza.jpg">
+<link rel="icon" href="img/icono.png">
+<style>
+@font-face{font-family:Gotica;src:url(f/grenze-gotisch-latin-600-normal.woff2);font-display:swap}
+@font-face{font-family:Grenze;src:url(f/grenze-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Grenze;font-weight:600;src:url(f/grenze-latin-600-normal.woff2);font-display:swap}
+@font-face{font-family:Grenze;font-style:italic;src:url(f/grenze-latin-400-italic.woff2);font-display:swap}
+:root{--noche:#0a1330;--hielo:#c4dbff;--gema:#1d5fc4;--oro:#ffd978;--tinta:#2a1d0c;--titulo:#17356f}
+*{box-sizing:border-box}
+html{background:#0a1330 url(img/agua.png)}
+body{margin:0;display:flow-root;min-height:100vh;font:18px/1.45 Grenze,Georgia,serif;color:var(--tinta);background:linear-gradient(#050a1c,rgba(5,10,28,0) 420px)}
+a{color:#134aa3}
+h1,h2,h3{font-family:Gotica,Grenze,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+
+/* el marco */
+.marco{position:relative;width:min(980px,100%);margin:84px auto 40px;border:26px solid transparent;background:#0b1536 url(img/piedra.png);background-clip:padding-box;box-shadow:0 0 70px 10px #03071a}
+.marco::after{content:'';position:absolute;inset:-26px;z-index:3;pointer-events:none;border:52px solid transparent;border-image:url(img/marco.png) 52 / 52px round}
+.logo{position:absolute;z-index:4;left:50%;top:-104px;transform:translateX(-50%);display:block;width:min(455px,82vw)}
+.logo img{display:block;width:100%;filter:drop-shadow(0 5px 5px #02050f)}
+
+/* la plaza con los jinetes */
+.plaza{position:relative;height:362px;overflow:hidden;background:url(img/plaza.jpg) 50% 100%/960px 388px;image-rendering:pixelated}
+.jinete{position:absolute;left:0;bottom:14px;animation:cruza 17s linear infinite}
+.jinete i{display:block;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+.anda{animation:paso var(--t,.7s) steps(var(--n)) infinite}
+@keyframes paso{to{background-position-x:var(--fin)}}
+@keyframes cruza{from{transform:translateX(-190px)}to{transform:translateX(1000px)}}
+
+/* menú */
+nav{display:flex;flex-wrap:wrap;align-items:center;background:url(img/piedra2.png);border-block:3px solid #0a1330;box-shadow:inset 0 2px 0 #7fa3e6,inset 0 -2px 0 #1a2c66}
+nav a{color:#eaf2ff;text-decoration:none;font-weight:600;font-size:19px;padding:9px 17px;text-shadow:0 2px 2px #050a1c;border-right:2px solid #14245a}
+nav a:hover{background:rgba(196,219,255,.18)}
+nav a[aria-current]{color:var(--oro);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+
+.cuerpo{display:grid;grid-template-columns:214px minmax(0,1fr);gap:18px;padding:18px 14px 22px}
+aside{display:flex;flex-direction:column;gap:11px}
+.placa,.hoja{border:9px solid transparent;border-image:url(img/panel.png) 16 / 16px round;background:#decaa0 url(img/arena.png);background-clip:padding-box;box-shadow:0 4px 10px rgba(2,5,15,.6)}
+.placa{display:block;text-align:center;text-decoration:none;color:#43290a;font-size:20px;font-weight:600;padding:5px 6px 7px;line-height:1.15}
+a.placa:hover{filter:brightness(1.1)}
+.placa[aria-current]{color:#134aa3}
+.bajar{border-image-source:url(img/boton.png);background:linear-gradient(#3d86ea,#123f96);color:#fff;font:400 29px/1 Gotica,serif;padding:10px 6px 13px;text-shadow:0 2px 2px #061334}
+.bajar small{display:block;font:16px/1.2 Grenze,serif;margin-top:5px;color:#dbe9ff}
+main{display:flex;flex-direction:column;gap:18px;min-width:0}
+.hoja{padding:12px 20px 14px}
+.hoja h1,.hoja h2{color:var(--titulo);font-size:33px;text-align:center;margin-bottom:9px}
+.hoja h3{color:var(--titulo);font-size:25px;margin:20px 0 6px}
+.hoja p{margin:0 0 9px;max-width:68ch}
+.firma{border-top:2px solid #a88a52;margin-top:12px;padding-top:6px;font-size:16px;font-style:italic;color:#5a421c}
+ul,ol{margin:0 0 10px;padding-left:24px}li{margin-bottom:5px}
+code{font:600 1em Grenze,serif;color:#7a1d10;white-space:nowrap}
+.tabla{overflow-x:auto;margin:8px 0 12px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:lining-nums tabular-nums}
+th{text-align:left;background:#1b3470;color:#eaf2ff;font-weight:600;padding:6px 10px}
+td{padding:6px 10px;border-bottom:1px solid #b89b64;vertical-align:middle}
+.precio th:nth-child(n+2),.precio td:nth-child(n+2){text-align:center}
+.boss{width:76px;text-align:center}.boss img{height:66px;max-width:76px;object-fit:contain;display:block;margin:auto}
+.gema{white-space:nowrap}.gema img{vertical-align:-10px;margin-right:4px}
+.establo{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 14px;list-style:none;margin:14px 0;padding:0}
+.establo li{display:grid;justify-items:center;align-content:end;text-align:center;min-height:178px;margin:0;border-bottom:1px solid #b89b64;padding:8px 0}
+.establo i{display:block;image-rendering:pixelated;filter:drop-shadow(0 3px 1px rgba(60,40,10,.45))}
+.establo b{margin-top:6px}
+.mapa{display:block;height:560px;overflow:auto;border:3px solid #1b3470;background:#070b17;cursor:grab;touch-action:pan-x pan-y}
+.mapa img{display:block;width:1150px;max-width:none}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+.calc label{font-weight:600}
+.calc select,.calc input{display:block;width:100%;margin-top:3px;font:19px Grenze,serif;color:var(--tinta);background:#fbf3dd;border:2px solid #1b3470;padding:6px 8px;border-radius:0}
+.res{font-size:22px;min-height:66px}.res b{color:var(--titulo)}
+footer{color:var(--hielo);text-align:center;padding:4px 20px 20px;font-size:16px}footer a{color:var(--oro)}
+@media(max-width:760px){
+ .marco{border-width:17px}.marco::after{inset:-17px;border-width:34px;border-image-width:34px}.marco{margin:76px auto 0}.logo{top:-76px;width:min(330px,80vw)}
+ .plaza{height:210px;background-position:32% 100%}
+ .cuerpo{grid-template-columns:minmax(0,1fr);padding:12px 6px}
+ aside{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bajar{grid-column:1/-1}.placa{font-size:18px;display:grid;place-content:center}
+ .placa.bajar{font-size:29px}th,td{padding:6px 5px}.boss{width:54px}.boss img{max-width:54px;height:52px}.gema{display:grid;justify-items:center;font-size:16px}.gema img{margin:0}
+ nav a{padding:8px 11px;font-size:18px}.hoja{padding:8px 10px 10px}.mapa{height:430px}.mapa img{width:850px}
+}
+@media(prefers-reduced-motion:reduce){.jinete{animation:none;transform:translateX(420px)}.anda{animation:none}}
+</style>
+</head>
+<body>
+<div class="marco">
+ <a class="logo" href="#inicio"><img src="img/logo.png" alt="Arkhan AO" width="455" height="137"></a>
+ <div class="plaza" aria-hidden="true"><div class="jinete"><i></i></div></div>
+ <nav id="menu" aria-label="Principal"></nav>
+ <div class="cuerpo"><aside id="lado"></aside><main id="main" tabindex="-1"></main></div>
+ <footer id="pie"></footer>
+</div>
+<script src="config.js"></script>
+<script>
+const WIKI='https://fernicoiba-droid.github.io/Wiki/';
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const c=t=>`<code>${t}</code>`,hoja=(t,h)=>`<article class="hoja"><h1>${t}</h1>${h}</article>`;
+const tabla=(h,r,k='')=>`<div class="tabla"><table class="${k}"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(f=>`<tr>${f.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+// archivo, nombre, cuadros, ancho, alto, velocidad
+const M=[['Hydra','Hydra',6,177,116,70],['Smaug','Smaug',6,178,117,65],['Ryu','Ryu',6,178,117,60],['Dorado','Gran Dragón Dorado',12,179,107,55],['Negro','Gran Dragón Negro',12,179,107,50],['Fuego','Corcel de la Brasa',4,120,77,45],['Tierra','Coloso de la Montaña',4,124,101,40],['Agua','Corcel de la Marea',4,120,75,35]];
+const dib=m=>`width:${m[3]}px;height:${m[4]}px;background-image:url(img/m_${m[0]}.png);--n:${m[2]};--fin:-${m[2]*m[3]}px;--t:${m[2]>6?1:.7}s`;
+const B=[['Hydra','Violeta','Caverna Helada'],['Smaug','Roja','Dungeon Inferno'],['Ryu','Verde','Dungeon Morgolock'],['Titán de Agua','Azul','Ruinas de Earost'],['Titán de Tierra','Lila','Dungeon Morgolock'],['Titán de Fuego','Naranja','Dungeon Inferno'],['Gran Dragón Negro','Lunar','Dungeon Dragón'],['Gran Dragón Dorado','Celeste','Dungeon Veriil']];
+const VIDA={Mago:7.5,'Clérigo':8.5,Guerrero:10,Asesino:8.5,'Ladrón':10,Bardo:8.5,Druida:8.5,Bandido:9.5,'Paladín':9.5,Cazador:9.5,Trabajador:9.5,Pirata:9.5};
+const P={
+inicio:['Inicio',()=>NOTICIAS.map(n=>`<article class="hoja"><h2>${esc(n.titulo)}</h2>${n.texto.map(t=>`<p>${esc(t)}</p>`).join('')}<div class="firma">Por ${esc(n.por)}, ${esc(n.fecha)}</div></article>`).join('')],
+descargar:['Descargar',()=>hoja('Descargar el juego',(DESCARGA?`<p><a class="placa bajar" href="${esc(DESCARGA)}">Bajar Arkhan AO</a></p>`:`<p><b>La descarga se habilita cuando abra la versión de prueba.</b> Falta muy poco.</p>`)+
+ `<h3>Cómo empezar</h3><ol><li>Descomprimí el juego en una carpeta como ${c('C:\\ArkhanAO')}, no en Archivos de programa.</li><li>Abrí ${c('Arkhan Ao 3.0.exe')}. Se actualiza solo cada vez que hay algo nuevo.</li><li>Creá tu cuenta y tu personaje: hay cinco razas y doce clases.</li><li>Salí a cazar cerca de tu ciudad. Hasta el nivel 12 sos newbie.</li></ol><p>El juego es para Windows.</p><p><a href="${WIKI}#empezar">Guía completa para empezar, en la wiki</a></p>`)],
+premium:['Premium',()=>hoja('Premium Plata y Oro',`<p>El Premium ayuda a mantener el servidor. Dura 30 días y vale para todos los personajes de tu cuenta.</p>`+
+ tabla(['Beneficio','Plata $10.000','Oro $20.000'],[['Dados al crear un personaje','Todos 20','Todos 20'],['Casilleros de inventario','30','35'],['Lugares en la bóveda (40 sin Premium)','40','80'],['Tiros de ruleta gratis por día','1','3'],['Estrella, aura y título','Sí','Sí'],['Dar oro a otro jugador','Sí','Sí'],['Subastar objetos','Sí','Sí'],['Rol en Discord','Sí','Sí'],['Elegir una apariencia','No','1 cada 30 días'],['Auras especiales','No','5 para elegir'],['Organizar torneos','No','2 por día'],['Aviso a todos cuando entrás','No','Sí'],['Cambiar rostro, sexo y nick','No','Sí'],['Reiniciar el personaje','No','Sí']],'precio')+
+ `<p>Los precios son en pesos argentinos. Para pedirlo, entrá al juego y escribí ${c('/PREMIUM')}.</p><h3>Las apariencias</h3><p>Son 20 y cambian cómo se ve tu arma, escudo, casco o armadura. No cambian el daño ni la defensa. También pueden salir en la ruleta.</p><img src="img/apariencias.jpg" alt="Las 20 apariencias: Fuego, Hielo, Sombras, Oro Puro y Arcoíris" style="width:100%" loading="lazy">`)],
+mundo:['El mundo',()=>hoja('El mundo de Arkhan',`<p>Seis ciudades y 18 dungeons, algunos cruzando el mar en barca. Arrastrá el mapa para recorrerlo.</p><div class="mapa" id="mapa" tabindex="0" role="region" aria-label="Mapa del mundo"><img src="img/mundo.jpg" alt="Mapa del mundo de Arkhan AO" draggable="false"></div><p style="margin-top:10px"><a href="img/mundo.jpg" target="_blank">Abrir el mapa entero</a> o ver <a href="${WIKI}#llegar">cómo llegar a cada dungeon</a>.</p>`),
+ ()=>{const m=$('#mapa');let a;m.onpointerdown=e=>{if(e.pointerType=='mouse'){a=[e.clientX+m.scrollLeft,e.clientY+m.scrollTop];m.setPointerCapture(e.pointerId)}};m.onpointermove=e=>{if(a){m.scrollLeft=a[0]-e.clientX;m.scrollTop=a[1]-e.clientY}};m.onpointerup=m.onpointercancel=()=>a=0;const f=()=>{m.scrollTop=m.scrollHeight*.56;m.scrollLeft=60};const i=m.firstChild;i.complete?f():i.onload=f}],
+reglas:['Reglas',()=>hoja('Reglamento',`<p>Valen dentro del juego y en el Discord. Jugar en Arkhan AO significa aceptarlas.</p>`+[['Respeto',['No se permiten insultos graves, discriminación, amenazas ni acoso.','La rivalidad se resuelve jugando.']],['Juego limpio',['Prohibido usar cheats, programas externos o cualquier ayuda que dé ventaja.',`Si encontrás un error, avisá con ${c('/BUG')}. Aprovecharlo se sanciona.`]],['Cuentas y nombres',['Tu cuenta es personal: no compartas la clave. El staff nunca te la va a pedir.','No uses nombres ofensivos ni que imiten al staff.']],['Chat',['Sin spam ni mensajes repetidos.','Prohibido hacer publicidad de otros servidores.']],['Comercio',['Las estafas se sancionan.','Los personajes se venden por dinero real solo con el mercado del juego.','Prohibido vender cuentas, oro u objetos sueltos por dinero real.','Los únicos pagos a la administración son Premium y tiros de ruleta.']],['Staff',['Las decisiones de los administradores se respetan. Si no estás de acuerdo, planteálo en privado.',`Para denunciar usá ${c('/DENUNCIAR')} y guardá capturas.`]]].map(([t,l])=>`<h3>${t}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')+`<h3>Sanciones</h3><p>Según la gravedad y si se repite: advertencia, cárcel, suspensión temporal o expulsión definitiva.</p>`)],
+vida:['Calculadora de vida',()=>hoja('Calculadora de vida',`<p>Mirá si tu personaje viene con suerte. Los ups son los puntos de vida que tenés por encima o por debajo del promedio.</p><div class="calc"><label>Clase<select id="v1">${Object.keys(VIDA).map(x=>`<option>${x}</option>`).join('')}</select></label><label>Constitución<input id="v2" type="number" min="1" max="40" value="18"></label><label>Nivel<input id="v3" type="number" min="1" max="55" value="25"></label><label>Tu vida máxima<input id="v4" type="number" min="1" placeholder="Opcional"></label></div><p class="res" id="vr" aria-live="polite"></p><p>Usá la constitución que ves en tus estadísticas, que ya incluye lo de tu raza. En el juego, ${c('/UPS')} te los dice directo.</p>`),
+ ()=>{const f=()=>{const n=Math.floor(+$('#v3').value),co=Math.floor(+$('#v2').value),v=Math.floor(+$('#v4').value);if(!(n>0&&co>0)){$('#vr').textContent='Completá la constitución y el nivel.';return}
+  const g=VIDA[$('#v1').value]-(21-co)*.5,m=Math.floor(15+(1+Math.floor(co/3))/2+(n-1)*g+.5),u=v-m;
+  $('#vr').innerHTML=`Vida promedio: <b>${m}</b><br>`+(v>0?`Tus ups: <b>${u>0?'+':''}${u}</b>`:`Por nivel: <b>${g.toLocaleString('es-AR')}</b>`)};['v1','v2','v3','v4'].forEach(i=>$('#'+i).oninput=f);f()}],
+bosses:['Bosses y gemas',()=>hoja('Los ocho bosses',`<p>Aparecen siempre en este orden y de a uno. Cuando muere uno, el siguiente sale a los 15 minutos.</p>`+tabla(['','Boss','Dónde','Gema'],B.map((b,i)=>[`<div class="boss"><img src="img/boss${i+1}.png" alt=""></div>`,`<b>${b[0]}</b>`,b[2],`<span class="gema"><img src="img/gema${i+1}.png" alt="">${b[1]}</span>`]))+`<p>Con las ocho gemas podés <a href="#clanes">fundar tu clan</a>.</p>`)],
+monturas:['Monturas',()=>hoja('Las monturas',`<p>No se venden: se ganan. Buscá al domador, aceptá su misión con ${c('/QUEST')} y matá a la criatura que guarda las cinco piezas del ídolo.</p><ul class="establo">${M.map(m=>`<li><i class="anda" style="${dib(m)}"></i><b>${m[1]}</b><span>${m[5]}% más rápido que a pie</span></li>`).join('')}</ul><p>Ni las piezas ni la montura se caen al morir. <a href="${WIKI}#monturas">Dónde está cada domador</a></p>`)],
+eventos:['Eventos',()=>hoja('Qué pasa en Arkhan',`<p>Siempre hay algo por empezar.</p>`+tabla(['Cuándo','Qué','Cómo entrás'],[['Cada 30 minutos','<b>Invasión de goblins</b> al sur de Ullathorpe','Andá y defendé'],['Cada 3 horas','<b>Torneo</b> de 4 a 16 jugadores, con premio en Gloria',`${c('/TORNEO')}, desde nivel 30`],['Cada 3 horas','<b>Guerra faccionaria</b>: Armada Real contra Legión Oscura, 20 minutos',`${c('/GUERRA')}, desde nivel 25`],['Todos los días','<b>Tres misiones diarias</b>','Desde el juego'],['Cuando quieras','<b>Retos</b> contra otros jugadores',c('/RETOS')]])+`<h3>Tres monedas propias</h3><p>Los torneos dan Gloria, matar jugadores da Honor y cazar criaturas da Colmillos. Con ellas comprás equipo que no se cae al morir.</p><p><a href="${WIKI}#monedas">Qué se compra con cada una</a></p>`)],
+clanes:['Clanes',()=>hoja('Clanes por nivel',`<p>Para fundar uno necesitás nivel 25, 90 en Liderazgo y las <a href="#bosses">ocho gemas</a>. Después escribís ${c('/FUNDARCLAN')}.</p><p>El clan sube con las quests que dan experiencia de clan, y los beneficios se acumulan.</p>`+tabla(['Nivel','Miembros','Beneficio nuevo'],[[1,6,'El clan recién fundado'],[2,12,'Chat de clan en consola flotante'],[3,20,'Compañeros en el minimapa'],[4,25,'Seguro de clan'],[5,30,'Ver a tus compañeros invisibles']]))],
+mercado:['Mercado',()=>hoja('Mercado de personajes',`<p>Podés comprar y vender personajes por pesos con un contrato firmado dentro del juego. Escribí ${c('/MERCADO')} para abrirlo; no hace falta ser Premium.</p><p>El pago es directo entre jugadores. El servidor guarda el personaje hasta que el vendedor firma que cobró, pero nunca recibe ni devuelve plata.</p><ul><li><b>Si vendés:</b> mirá tu cuenta antes de firmar que cobraste. Un comprobante se puede inventar.</li><li><b>Si comprás:</b> transferí solo al alias que figura en el contrato, y solo si coincide el titular.</li><li><b>Atención:</b> cuando el comprador firma que pagó, el vendedor tiene 48 horas para contestar. Si no contesta, el personaje pasa al comprador.</li></ul><p><a href="${WIKI}#mercado">Leé las reglas completas antes de usarlo</a></p>`)]
+};
+const EXT=DISCORD?`<a class="placa" href="${esc(DISCORD)}" target="_blank" rel="noopener">Discord</a>`:'';
+function ir(){const k=P[location.hash.slice(1)]?location.hash.slice(1):'inicio',lk=(x,cl)=>`<a ${cl?`class="${cl}"`:''} href="#${x}" ${x==k?'aria-current="page"':''}>${P[x][0]}</a>`;
+ $('#menu').innerHTML=['inicio','descargar','premium','mundo','reglas'].map(x=>lk(x)).join('')+`<a href="${WIKI}">Wiki</a>`;
+ $('#lado').innerHTML=`<a class="placa bajar" href="${DESCARGA?esc(DESCARGA):'#descargar'}">Descargar${DESCARGA?'':'<small>Se habilita muy pronto</small>'}</a>`+['bosses','monturas','clanes','eventos','vida','mercado'].map(x=>lk(x,'placa')).join('')+EXT;
+ $('#main').innerHTML=P[k][1]();P[k][2]&&P[k][2]();document.title=k=='inicio'?'Arkhan AO':P[k][0]+' - Arkhan AO'}
+addEventListener('hashchange',()=>{ir();if(matchMedia('(max-width:760px)').matches)$('#main').scrollIntoView();$('#main').focus({preventScroll:true})});ir();
+$('#pie').innerHTML=`Arkhan AO, un servidor de Argentum Online. <a href="${WIKI}">Wiki</a>`+(DISCORD?` y <a href="${esc(DISCORD)}">Discord</a>`:'');
+// cada vuelta cruza la plaza una montura distinta
+let v=0;const J=$('.jinete i'),pone=()=>{const m=M[v++%M.length];J.className='anda';J.style.cssText=dib(m)};pone();$('.jinete').addEventListener('animationiteration',e=>{if(e.target.className=='jinete')pone()});
+</script>
+</body>
+</html>

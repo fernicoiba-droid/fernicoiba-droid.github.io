@@ -1,0 +1,15 @@
+﻿LA WEB DE ARKHAN AO
+
+Para verla en tu PC: doble clic en index.html.
+
+Para publicarla gratis en GitHub:
+1. Entra a https://github.com/new
+2. En "Repository name" escribi: fernicoiba-droid.github.io
+3. Deja marcado "Public" y toca "Create repository".
+4. En la pagina que sigue, toca "uploading an existing file".
+5. Arrastra TODO lo que hay en esta carpeta (index.html, config.js y las carpetas img y f).
+6. Toca "Commit changes" y espera 2 o 3 minutos.
+Queda en: https://fernicoiba-droid.github.io/
+
+Para cambiar noticias, Discord o el enlace de descarga:
+edita config.js con el Bloc de notas y volve a subir solo ese archivo.
