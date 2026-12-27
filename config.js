@@ -5,7 +5,7 @@
 const DISCORD = "https://discord.gg/5urVR3WyyZ";
 
 // Enlace para bajar el juego. Si queda vacío, la web dice que se habilita pronto.
-const DESCARGA = "https://github.com/fernicoiba-droid/actualizaciones/archive/refs/heads/main.zip";
+const DESCARGA = "https://raw.githubusercontent.com/fernicoiba-droid/actualizaciones/main/InstalarArkhanAO.exe";
 
 // Noticias. La primera de la lista es la que se ve arriba.
 // Para sumar una, copiá un bloque entero, desde { hasta }, y pegalo primero.
