@@ -17,6 +17,7 @@ const NOTICIAS = [
     texto: [
       "Dos semanas para que conozcas el juego y sus sistemas, con experiencia x30, oro x10 y trabajo x50. Descargalo gratis desde esta página y dejalo instalado.",
       "Vas a encontrar 8 bosses, monturas, el Desafío, clanes por nivel, guerra de facciones e invasiones cada 30 minutos.",
+      "El servidor ya está abierto para probar. El miércoles, antes de la apertura, se borran los personajes y arrancan todos de cero.",
       "Es una versión de prueba: cuando abra la oficial, los personajes de la beta se borran. Tu cuenta y tu Premium se conservan."
     ]
   },
