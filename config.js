@@ -11,6 +11,15 @@ const DESCARGA = "https://github.com/fernicoiba-droid/actualizaciones/releases/l
 // Para sumar una, copiá un bloque entero, desde { hasta }, y pegalo primero.
 const NOTICIAS = [
   {
+    titulo: "Llegó el Desafío: peleá por el trono",
+    fecha: "28-12-2026",
+    por: "Lubhiel",
+    texto: [
+      "Un campeón defiende el trono contra todos los que se animen, uno contra uno. El que gana se queda y espera al siguiente; el que le gana ocupa su lugar.",
+      "Cada victoria da Gloria, y cuanto más larga la racha, mejor el premio. Escribí /DESAFIO en el juego para empezar o anotarte, desde nivel 30."
+    ]
+  },
+  {
     titulo: "Se viene la versión de prueba",
     fecha: "27-12-2026",
     por: "Lubhiel",
