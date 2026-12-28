@@ -11,21 +11,22 @@ const DESCARGA = "https://github.com/fernicoiba-droid/actualizaciones/releases/l
 // Para sumar una, copiá un bloque entero, desde { hasta }, y pegalo primero.
 const NOTICIAS = [
   {
+    titulo: "Gran apertura beta: miércoles 30/12 a las 21:00 hs",
+    fecha: "28-12-2026",
+    por: "Lubhiel",
+    texto: [
+      "Dos semanas para que conozcas el juego y sus sistemas, con experiencia x30, oro x10 y trabajo x50. Descargalo gratis desde esta página y dejalo instalado.",
+      "Vas a encontrar 8 bosses, monturas, el Desafío, clanes por nivel, guerra de facciones e invasiones cada 30 minutos.",
+      "Es una versión de prueba: cuando abra la oficial, los personajes de la beta se borran. Tu cuenta y tu Premium se conservan."
+    ]
+  },
+  {
     titulo: "Llegó el Desafío: peleá por el trono",
     fecha: "28-12-2026",
     por: "Lubhiel",
     texto: [
       "Un campeón defiende el trono contra todos los que se animen, uno contra uno. El que gana se queda y espera al siguiente; el que le gana ocupa su lugar.",
       "Cada victoria da Gloria, y cuanto más larga la racha, mejor el premio. Escribí /DESAFIO en el juego para empezar o anotarte, desde nivel 30."
-    ]
-  },
-  {
-    titulo: "Se viene la versión de prueba",
-    fecha: "27-12-2026",
-    por: "Lubhiel",
-    texto: [
-      "Estamos preparando el servidor para abrir la versión de prueba de Arkhan AO. Va a tener experiencia x30, oro x10 y trabajo x50, para que puedas probar todo rápido.",
-      "Cuando abra la versión oficial, los personajes de la prueba se borran. Tu cuenta y tu Premium se conservan."
     ]
   },
   {
