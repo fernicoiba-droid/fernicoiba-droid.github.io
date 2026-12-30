@@ -11,14 +11,14 @@ const DESCARGA = "https://github.com/fernicoiba-droid/actualizaciones/releases/l
 // Para sumar una, copiá un bloque entero, desde { hasta }, y pegalo primero.
 const NOTICIAS = [
   {
-    titulo: "Gran apertura beta: miércoles 30/12 a las 21:00 hs",
-    fecha: "28-12-2026",
+    titulo: "Se posterga la gran apertura beta: el servidor sigue abierto",
+    fecha: "30-12-2026",
     por: "Lubhiel",
     texto: [
-      "Dos semanas para que conozcas el juego y sus sistemas, con experiencia x30, oro x10 y trabajo x50. Descargalo gratis desde esta página y dejalo instalado.",
-      "Vas a encontrar 8 bosses, monturas, el Desafío, clanes por nivel, guerra de facciones e invasiones cada 30 minutos.",
-      "El servidor ya está abierto para probar. El miércoles, antes de la apertura, se borran los personajes y arrancan todos de cero.",
-      "Es una versión de prueba: cuando abra la oficial, los personajes de la beta se borran. Tu cuenta y tu Premium se conservan."
+      "La gran apertura de esta noche se posterga. Queremos que llegue bien probada, y la nueva fecha la avisamos por acá y por Discord.",
+      "Mientras tanto el servidor queda online para todo el público, las 24 horas, con experiencia x30, oro x10 y trabajo x50. No se borra ningún personaje hoy: el reinicio se hace recién antes de la apertura.",
+      "Hay cosas nuevas para probar: gráficos renovados (/GRAFICOS), día y noche con luces y animales, mansiones, un caldero maldito y la lista de hechizos con letra más grande.",
+      "Si encontrás un error, contanos en Discord. Es una versión de prueba: cuando abra la oficial, los personajes de la beta se borran. Tu cuenta y tu Premium se conservan."
     ]
   },
   {
