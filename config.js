@@ -11,6 +11,19 @@ const DESCARGA = "https://github.com/fernicoiba-droid/actualizaciones/releases/l
 // Para sumar una, copiá un bloque entero, desde { hasta }, y pegalo primero.
 const NOTICIAS = [
   {
+    titulo: "Despertaron los cuatro dioses",
+    fecha: "31-12-2026",
+    por: "Lubhiel",
+    texto: [
+      "Desde nivel 40 se abre Ildarath, la ciudad de los dioses. El Oráculo te dice a quién vas a servir: Fernarok, Ayelith, Selunara o Vithor. Es al azar y no se cambia.",
+      "Las criaturas ahora dan Cristales de Almas. Rendiselos a tu dios y te va a entregar su set, pieza por pieza, con daño y resistencia mágica para todas las clases. Cada ofrenda, el dios se manifiesta.",
+      "Llegó El Viajero: Linderoth te lleva a cualquiera de las nueve ciudades. Juntá los nueve sellos y viajá a mitad de precio.",
+      "Los seis eventos automáticos tienen su propio mapa, con los equipos arriba y abajo. La guerra arranca con 2 jugadores por bando.",
+      "Y en el celular está Soporte Arkhan: preguntale lo que quieras del juego, o escribí /SOPORTE.",
+      "Para recibir todo, cerrá el juego y volvé a abrirlo."
+    ]
+  },
+  {
     titulo: "Llegó el celular: chats, fotos, recompensas y mucho más",
     fecha: "31-12-2026",
     por: "Lubhiel",
