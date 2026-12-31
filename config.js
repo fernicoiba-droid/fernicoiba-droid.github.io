@@ -11,6 +11,18 @@ const DESCARGA = "https://github.com/fernicoiba-droid/actualizaciones/releases/l
 // Para sumar una, copiá un bloque entero, desde { hasta }, y pegalo primero.
 const NOTICIAS = [
   {
+    titulo: "Llegó el celular: chats, fotos, recompensas y mucho más",
+    fecha: "31-12-2026",
+    por: "Lubhiel",
+    texto: [
+      "Ahora cada personaje tiene su celular, con número propio. Se abre con F9: escribite con tus amigos por Arkhanzap, subí fotos e historias a Arkhangram y leé el Diario de Arkhan, que se escribe solo con lo que pasa cada día.",
+      "También podés poner precio a la cabeza de otro jugador: el que lo mata, cobra. Si alguien te mata tres veces es tu némesis, y vengarte tiene premio. Y cada muerte queda guardada en video, con cámara lenta, lista para presumir.",
+      "Los ocho bosses ahora se ven en 3D y tienen memoria: van primero por el último que los mató. Los dungeons estrenan paredes, suelos y ambiente propios.",
+      "Cambios en el Desafío: para anotarte necesitás 500 pociones rojas justas, al que gana se le reponen solas, y mientras estás anotado no se puede usar la bóveda.",
+      "Para recibir todo, cerrá el juego y volvé a abrirlo."
+    ]
+  },
+  {
     titulo: "Se posterga la gran apertura beta: el servidor sigue abierto",
     fecha: "30-12-2026",
     por: "Lubhiel",
